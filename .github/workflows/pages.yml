@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - haru-github-pages.zip
+      - 'each-*.html'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -25,6 +26,10 @@ jobs:
           unzip -q haru-github-pages.zip -d public
           test -f public/index.html
           test -f public/story/market.html
+          for prototype in each-*.html; do
+            [ -f "$prototype" ] || continue
+            cp "$prototype" public/
+          done
           find public -type f -name '*.html' ! -name index.html -print0 |
             while IFS= read -r -d '' page; do
               route="${page%.html}"
